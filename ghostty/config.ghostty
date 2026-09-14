@@ -1,4 +1,6 @@
 theme = Catppuccin Mocha
-font-family = "CaskcaydiaCove NF"
-background-opacity = 0.8
+font-family = "Cascadia Code"
+background-opacity = 0.85
 window-decoration = "none"
+shell-integration = fish
+shell-integration-features = ssh-terminfo,ssh-env

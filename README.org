@@ -1,10 +1,10 @@
 #+TITLE: Dotfiles
 #+AUTHOR: Ian Kollipara
-#+DATE: <2025-06-04 Wed>
+#+DATE: <2026-09-14 Mon>
 
 * Summary
 
-This is my dotfiles setup for my Fedora Workstation. I primarily use Emacs to interact with my machine.
+This is my dotfiles setup for my Fedora Workstation. 
 
 #+CAPTION: Workspace View
 #+NAME: img:wrk
