@@ -1,49 +1,4 @@
 [[language]]
-name = "ruby"
-scope = "source.ruby"
-injection-regex = "ruby"
-file-types = [
-  "rb",
-  "rake",
-  "rakefile",
-  "irb",
-  "gemfile",
-  "gemspec",
-  "Rakefile",
-  "Gemfile",
-  "rabl",
-  "jbuilder",
-  "feature",
-  "jb",
-  "Podfile",
-  "podspec",
-  "Vagrantfile",
-  "Brewfile",
-  "rjs",
-  "rbi",
-  "Guardfile",
-  "Capfile",
-  "Cheffile",
-  "Hobofile",
-  "Appraisals",
-  "Rantfile",
-  "Berksfile",
-  "Berksfile.lock",
-  "Thorfile",
-  "Puppetfile",
-  "Fastfile",
-  "Appfile",
-  "Deliverfile",
-  "Matchfile",
-  "Scanfile",
-  "Snapfile",
-  "Gymfile"
-]
-shebangs = ["ruby"]
-comment-token = "#"
-indent = { tab-width = 2, unit = " " }
-
-[[language]]
 name = "hamlet"
 language-id = "html"
 scope = "text.html.basic"
@@ -70,4 +25,33 @@ auto-format = true
 # name = "html"
 # source = { git = "https://github.com/tree-sitter/tree-sitter-html" }
 
+[language-server.csharp-ls]
+command = "csharp-ls"
+# Optional: Set DOTNET_ROOT if Helix cannot find the .NET SDK
+# environment = { DOTNET_ROOT = "/path/to/dotnet" }
+
+[[language]]
+name = "c-sharp"
+language-servers = ["csharp-ls"]
+
+[[language]]
+name = "elm"
+formatter = { command = "elm-format", args = ["--stdin"] }
+
+[language-server.emmet-lsp]
+command = "emmet-language-server"
+args = ["--stdio"]
+
+[language-server.emmet-lsp.config]
+showSuggestionsAsSnippets = true
+
+[[language]]
+name = "html"
+roots = [".git"]
+language-servers = ["emmet-lsp"]
+
+[[language]]
+name = "pug"
+roots = [".git"]
+language-servers = ["emmet-lsp"]
 

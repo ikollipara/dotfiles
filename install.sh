@@ -17,8 +17,6 @@ reset_bg=$(tput setab 7)
 bold=$(tput bold)
 
 # Vars
-pkgs=(fd-find ripgrep emacs emacsclient enchant2 enchant2-devel tmux fish nix nix-daemon mise gh zed ghostty helix gnome-tweaks)
-
 log() {
     local msg=$1
     local fg=$2
@@ -57,44 +55,36 @@ sudo dnf copr enable -y jdxcode/mise
 log ""
 log "- Enabling Ghostty" $blue_fg
 sudo dnf copr enable -y scottames/ghostty
-
 log ""
-log "- Enabling Yazi" $blue_fg
-sudo dnf copr enable lihaohong/yazi
-
+log "- Enabling VSCode" $blue_fg
+sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc &&
+echo -e "[code]\nname=Visual Studio Code\nbaseurl=https://packages.microsoft.com/yumrepos/vscode\nenabled=1\nautorefresh=1\ntype=rpm-md\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" | sudo tee /etc/yum.repos.d/vscode.repo > /dev/null
+log ""
+log "- Enabling Docker" $blue_fg
+sudo dnf config-manager addrepo --from-repofile https://download.docker.com/linux/fedora/docker-ce.repo
+log ""
+log "- Enabling Tailscale" $blue_fg
+sudo dnf config-manager --add-repo https://pkgs.tailscale.com/stable/fedora/tailscale.repo
+log ""
+log "- Enabling Sesh" $blue_fg
+sudo dnf config-manager addrepo --from-repofile=https://joshmedeski.github.io/sesh/rpm/sesh.repo
+ 
 log "Stage 4: Installing Packages" $green_fg
 log "- Installing System Packages" $blue_fg
-sudo dnf install -y fd-find ripgrep tmux fish mise gh ghostty helix gnome-tweaks postgresql zoxide lazygit ffmpeg jq fzf wl-clipboard yazi
-flatpak install -y flathub com.mattjakeman.ExtensionManager io.github.hrkfdn.ncspot
+sudo dnf install --refresh -y fd-find ripgrep tmux fish mise gh ghostty helix gnome-tweaks postgresql zoxide lazygit ffmpeg jq fzf wl-clipboard code docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin tailscale sesh 
+flatpak install flathub
+flatpak install md.obsidian.Obsidian
+flatpak install dev.diegovsky.Riff
 
 log "- Installing Dev Tools" $blue_bg
-mise use -g uv@
-mise use -g fnox@
-mise use -g age@
-mise use -g usage@
-mise use -g mkcert@
-mise use -g node@
-mise use -g npm@
-mise use -g dotnet@
-mise use -g powershell@
-mise use -g meson@
-mise use -g elm@
-mise use -g pypi:pgcli
-mise use -g pypi:cookiecutter
-mise use -g pypi:ruff
-mise use -g pypi:djade
-mise use -g pypi:gnome-extensions-cli
-mise use -g npm:elm-format
-mise use -g npm:elm-review
-mise use -g npm:@elm-tooling/elm-language-server
-mise use -g dotnet:fantomas
+mise use -g uv@ fnox@ age@ usage@ mkcert@ node@ npm@ yarn@ dotnet@ aspire@ tinymist@ pypi:pgcli pypi:cookiecutter pypi:gnome-extensions-cli pypi:ruff dotnet:fantomas npm:nx npm:@nestjs/cli npm:@angular/cli 
 mise exec -- dotnet new install Avalonia.Templates
 mise exec -- dotnet new install "Falco.Template::*"
-mise exec -- uv python install 3.13
 mise exec -- uv python install 3.14
+mise exec -- uv python install 3.15
 
 log "- Installing Helium" $blue_bg
-wget -o $HOME/.local/bin/helium "https://github.com/imputnet/helium-linux/releases/download/0.12.1.1/helium-0.12.1.1-x86_64.AppImage"
+wget -o $HOME/.local/bin/helium "https://github.com/imputnet/helium-linux/releases/download/0.23.4.1/helium-0.23.4.1-arm64.AppImage"
 chmod +x $HOME/.local/bin/helium
 ln -sfn $HOME/dotfiles/applications/helium.desktop $HOME/.local/share/applications/helium.desktop
 ln -sfn $HOME/dotfiles/.icons $HOME/.icons
@@ -120,6 +110,13 @@ ln -sfn $HOME/dotfiles/ghostty $HOME/.config/ghostty
 git clone https://github.com/tmux-plugins/tpm $HOME/.config/tmux/plugins/tpm
 sudo chsh -s /usr/bin/fish $USER
 ln -sfn $HOME/dotfiles/config.fish $HOME/.config/fish/config.fish
+./vscode/install-extensions.sh
+ln -sfn $HOME/dotfiles/vscode/keybindings.json $HOME/.config/Code/User/keybindings.json
+ln -snf $HOME/dotfiles/vscode/settings.json $HOME/.config/Code/User/settings.json
+sudo systemctl enable --now docker
+sudo usermod -aG docker $USER
+sudo systemctl enable --now tailscaled
+sudo tailscale up
 
 log "- Setting system wallpaper" $blue_fg
 gsettings set org.gnome.desktop.background picture-uri "file:///home/ian/Dropbox/Pictures/Wallpapers/Hudson River Valley.jpg"
@@ -136,12 +133,7 @@ gsettings set org.gnome.settings-daemon.plugins.media-keys home "['<Super>e']"
 gsettings set org.gnome.desktop.input-sources xkb-options "['ctrl:nocaps']"
 
 log "- Setting Favorite" $blue_fg
-gsettings set org.gnome.shell favorite-apps"['helium.desktop', 'org.gnome.Calendar.desktop']"
-
-log "- Installing Extensions" $blue_fg
-mise exec -- gnome-extensions-cli install blur-my-shell@aunetx
-mise exec -- gnome-extensions-cli install caffeine@patapon.info
-mise exec -- gnome-extensions-cli install tactile@lundal.io
+gsettings set org.gnome.shell favorite-apps"['helium.desktop', 'com.mitchellh.ghostty.desktop', 'org.gnome.Calendar.desktop']"
 
 log "- Installing Fonts" $blue_fg
 curl -fsSL "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/CascadiaCode.zip" | unzip -q -d "$HOME/.local/share/fonts"

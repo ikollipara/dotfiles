@@ -1,4 +1,4 @@
-theme = "my_catppucin_mocha"
+theme = "vague"
 
 [editor]
 line-number = "relative"
@@ -9,9 +9,6 @@ default-yank-register = '+'
 
 [editor.indent-guides]
 render = true
-
-[editor.file-picker]
-hidden = false
 
 [editor.statusline]
 mode.normal = "NORMAL"
@@ -30,5 +27,3 @@ select = "underline"
 [keys.normal]
 C-y = ":sh tmux new-window -n fx '~/.config/helix/yazi-picker.sh open'"
 
-[keys.select]
-0 = "goto_line_start"

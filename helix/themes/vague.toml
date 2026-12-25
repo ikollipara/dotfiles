@@ -1,4 +1,4 @@
-# Author:   skewb1k <skewb1kunix@gmail.com>
+# Author:   Artem Krinitsyn
 # Upstream: https://github.com/vague-theme/vague-helix
 
 "attribute" = "cyan"
@@ -42,20 +42,21 @@
 "string.special.url" = "peach"
 "tag" = "aqua"
 "type" = "teal"
-"ui.background" = { fg = "white", bg = "black" }
+"ui.background" = {}
 "ui.bufferline" = { fg = "muted", bg = "shadow" }
 "ui.bufferline.active" = { fg = "white", bg = "black" }
 "ui.cursor" = { bg = "white", fg = "black" }
-"ui.cursor.match" = { bg = "onyx" }
+"ui.cursor.insert" = { fg="white" }
+"ui.cursor.match" = { bg = "onyx", modifiers = ["bold"] }
 "ui.cursorline" = { bg = "graphite" }
 "ui.cursorline.secondary" = { bg = "shadow" }
 "ui.debug" = "red"
-"ui.help" = { bg = "graphite" }
+"ui.help" = { fg = "white", bg = "graphite" }
 "ui.linenr" = "muted"
 "ui.linenr.selected" = "white"
-"ui.menu" = { bg = "shadow" }
+"ui.menu" = { fg = "white", bg = "shadow" }
 "ui.menu.scroll" = { fg = "muted", bg = "shadow" }
-"ui.menu.selected" = { bg = "graphite" }
+"ui.menu.selected" = { fg = "shadow", bg = "white" }
 "ui.popup" = { fg = "white", bg = "shadow" }
 "ui.selection" = { bg = "storm" }
 "ui.selection.primary" = { bg = "onyx" }
@@ -67,7 +68,8 @@
 "ui.text" = "white"
 "ui.text.directory" = "magenta"
 "ui.text.focus" = { bg = "graphite" }
-"ui.virtual" = "graphite"
+"ui.virtual" = "onyx"
+"ui.virtual.jump-label" = { fg = "red", modifiers = ["bold"] }
 "ui.virtual.ruler" = { bg = "graphite" }
 "ui.window" = "gray"
 "variable" = "white"
